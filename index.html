@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Explorer Generator</title>
+
+
+
+manifest.json
+
+<meta name="theme-color" content="#ffffff">
+
+
+
+<style>
+
+body {
+
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+
+  text-align: center;
+
+  padding: 30px;
+
+}
+
+
+
+button {
+
+  font-size: 18px;
+
+  padding: 12px 20px;
+
+}
+
+
+
+#route {
+
+  white-space: pre-line;
+
+  margin: 20px 0;
+
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<h1>Explorer Generator</h1>
+
+<p id="route">Tap the button</p>
+
+
+
+<button onclick="generate()">Generate Route</button>
+
+
+
+<script>
+
+const directions = [
+
+  "North","North-East","East","South-East",
+
+  "South","South-West","West","North-West"
+
+];
+
+
+
+function rand(min, max) {
+
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+
+}
+
+
+
+function generate() {
+
+  const startDist = rand(1,5);
+
+  const startDir = directions[rand(0,7)];
+
+  const travelDir = directions[rand(0,7)];
+
+  const travelDist = rand(5,25);
+
+
+
+  document.getElementById("route").innerText =
+
+    `Begin ${startDist} miles ${startDir} of the base.\n\n` +
+
+    `Travel ${travelDir} for ${travelDist} miles.`;
+
+}
+
+</script>
+
+
+
+</body>
+
+</html>
